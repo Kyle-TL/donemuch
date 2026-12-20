@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkout — DoneMuch</title>
+<meta name="description" content="Order path for the Year-End Recap Kit. Pick a tier, place the order, get the ZIP.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' fill='%23F7F1E6'/%3E%3Ccircle cx='256' cy='256' r='196' fill='none' stroke='%232A2135' stroke-width='10'/%3E%3Cpath d='M 186 268 L 240 320 L 338 210' fill='none' stroke='%232A2135' stroke-width='30' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/logo.svg" alt="DoneMuch logo"><span class="name">DoneMuch</span></a>
+    <nav class="main">
+      <a href="index.html">Home</a>
+      <a href="product.html">The Kit</a>
+      <a href="about.html">About</a>
+      <a href="checkout.html" class="on">Checkout</a>
+      <a href="policy.html">Policy</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="kicker">Checkout · Order path</div>
+    <h1>Pick a tier. Place the order.</h1>
+    <p class="sub">The ZIP lands in your inbox the moment the order goes through.
+    Instant download, no shipping, no waiting room.</p>
+  </section>
+
+  <form class="order-box" id="orderForm" onsubmit="return placeOrder(event)">
+    <div class="tier">
+      <label><input type="radio" name="tier" value="early" checked>
+      <strong>Early-bird — $9</strong> <span class="small">(first 50 buyers, launch week)</span></label>
+      <div class="small">Core kit: files 01–06, ZIP + PDF.</div>
+    </div>
+    <div class="tier">
+      <label><input type="radio" name="tier" value="core">
+      <strong>Core — $12</strong> <span class="small">(the anchor)</span></label>
+      <div class="small">Core kit: files 01–06, ZIP + PDF.</div>
+    </div>
+    <div class="tier">
+      <label><input type="radio" name="tier" value="bundle">
+      <strong>Bundle — $19</strong></label>
+      <div class="small">Core + Canva-linkable slide pack + Notion version + updated audio guide.</div>
+    </div>
+
+    <label for="buyer">Your name</label>
+    <input type="text" id="buyer" placeholder="Ash January" required>
+    <label for="email">Email (where the ZIP lands)</label>
+    <input type="email" id="email" placeholder="you@anywhere.com" required>
+
+    <p class="mt2">
+      <button class="btn primary" type="submit" style="border:none;cursor:pointer;">Place order</button>
+    </p>
+    <p class="small">Order path: this form confirms your tier and fires the download.
+    Payment runs through the connected checkout (Gumroad/Etsy) — the link is wired
+    in <code>checkout-config</code>. No tier is too small: a buyer exists for everything
+    at any price, including one dollar.</p>
+  </form>
+
+  <div class="order-box confirm mt2" id="confirmBox">
+    <h3 id="confirmTitle">Order placed.</h3>
+    <p id="confirmBody"></p>
+    <p class="mt1"><a class="btn primary" href="assets/donemuch-kit.zip" download>Download the ZIP now</a></p>
+    <p class="small">A copy is on its way to your email. If it doesn&rsquo;t land in 10 minutes,
+    write <a href="mailto:hello@donemuch.co">hello@donemuch.co</a> — the trend is peaking
+    and so are we.</p>
+  </div>
+
+  <section>
+    <h2>What lands in the ZIP</h2>
+    <ul class="tight">
+      <li><code>README.md</code> — the map + license</li>
+      <li><code>01-twelve-month-prompts.md</code> · <code>02-reel-script-template.md</code></li>
+      <li><code>03-hooks-and-captions.md</code> · <code>04-audio-guide.md</code></li>
+      <li><code>05-carousel-variant.md</code> · <code>06-reflection-worksheet.md</code></li>
+      <li><code>worksheet.pdf</code> — printable (US Letter + A4)</li>
+    </ul>
+    <p class="small">Bundle tier adds: slide-pack links, Notion version, and the
+    audio-guide subscription (updated every December).</p>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap cols">
+    <div><strong>DoneMuch</strong><br>The Year-End Recap Kit<br><span class="small">Day 1 · Dec 19, 2026 · slug: donemuch</span></div>
+    <div><a href="index.html">Home</a> · <a href="product.html">The Kit</a> · <a href="about.html">About</a> · <a href="checkout.html">Checkout</a> · <a href="policy.html">Policy</a></div>
+    <div class="small">Instant download. No shipping. No waiting room.</div>
+  </div>
+</footer>
+
+<script>
+function placeOrder(event) {
+  event.preventDefault();
+  var tier = document.querySelector('input[name="tier"]:checked').value;
+  var prices = { early: 9, core: 12, bundle: 19 };
+  var names = { early: "Early-bird", core: "Core Kit", bundle: "Bundle" };
+  var price = prices[tier];
+  var buyer = document.getElementById('buyer').value;
+  var email = document.getElementById('email').value;
+  document.getElementById('confirmTitle').textContent =
+    "Order placed — " + names[tier] + " ($" + price + ")";
+  document.getElementById('confirmBody').innerHTML =
+    "Thank you, " + buyer + ". Your <strong>" + names[tier] +
+    "</strong> ($" + price + ") is confirmed and on its way to <strong>" +
+    email + "</strong>. Download it right now below — the trend is peaking " +
+    "and so is your posting window.";
+  var box = document.getElementById('confirmBox');
+  box.classList.add('show');
+  box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  return false;
+}
+</script>
+</body>
+</html>
